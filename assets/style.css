@@ -141,6 +141,8 @@ footer{padding:72px 0 0;overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .ph{position:relative}
 html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--d,0s),transform .9s var(--d,0s)}
 html.js .rv.in{opacity:1;transform:none}

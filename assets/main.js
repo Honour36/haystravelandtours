@@ -14,6 +14,19 @@ function route(){var n=views.length>1?(location.hash||'#home').slice(1):views[0]
  d.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('cur',a.dataset.nav===n)});
  d.body.classList.remove('menu-open');if(views.length>1)scrollTo(0,0);watch()}
 addEventListener('hashchange',route);route();
+var sl=[].slice.call(d.querySelectorAll('.hero .bg.sl')),hd=d.querySelector('.hdots'),cur=0,timer;
+if(sl.length>1&&hd){
+ var bs=sl.map(function(_,k){var b=d.createElement('button');b.setAttribute('aria-label','Show image '+(k+1));b.onclick=function(){go(k,true)};hd.appendChild(b);return b});
+ var go=function(n,manual){n=(n+sl.length)%sl.length;if(n===cur&&!manual)return;
+  var old=sl[cur];sl.forEach(function(x){x.classList.remove('prev')});old.classList.remove('on');
+  if(n!==cur)old.classList.add('prev');cur=n;sl[cur].classList.add('on');
+  setTimeout(function(){if(old!==sl[cur])old.classList.remove('prev')},1300);
+  bs.forEach(function(b,k){b.classList.remove('on');if(k===cur){void b.offsetWidth;b.classList.add('on')}});
+  if(manual){hd.classList.add('manual');clearInterval(timer)}};
+ bs[0].classList.add('on');
+ if(!reduce){timer=setInterval(function(){if(!d.hidden)go(cur+1)},6000)}else hd.classList.add('manual');
+}
+
 var m=d.getElementById('mb');m.onclick=function(){d.body.classList.toggle('menu-open')};
 var f=d.getElementById('enq'),wa=d.getElementById('wa');
 function text(){var g=function(n){return f.elements[n].value.trim()},p=['Hello Hays Travel & Tours,'];

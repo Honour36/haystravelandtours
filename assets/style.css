@@ -245,20 +245,20 @@ html.js .big.in svg{transform:none;opacity:1}
 .hero .bg.sl.prev,.hero .bg.sl.on{animation:kb 26s ease-in-out infinite alternate}
 .hero .bg.sl.prev{opacity:1;z-index:1}.hero .bg.sl.on{opacity:1;z-index:2}
 html:not(.js) .hero .bg.sl:first-child{opacity:1}
-.hero::before{z-index:3}.fp{z-index:4}.hero-body{z-index:5}
+.hero::before{z-index:3;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.22) 40%,rgba(0,0,0,.66))}.fp{z-index:4}.hero-body{z-index:5}
 .hdots{position:absolute;right:clamp(20px,3vw,40px);bottom:30px;z-index:6;display:flex;gap:8px}
 .hdots button{position:relative;width:34px;height:20px;padding:0;border:0;background:none;cursor:pointer}
 .hdots button::before,.hdots button::after{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px}
 .hdots button::before{background:rgba(255,255,255,.4)}
 .hdots button::after{background:#fff;transform:scaleX(0);transform-origin:left}
-.hdots button.on::after{animation:fillbar 6s linear forwards}
+.hdots button.on::after{animation:fillbar 5s linear forwards}
 .hdots.manual button.on::after{animation:none;transform:none}
 @keyframes fillbar{to{transform:none}}
 @media (prefers-reduced-motion:reduce){.hero .bg.sl,.hero .bg.sl.on,.hero .bg.sl.prev{animation:none;transition:none}.hdots button.on::after{animation:none;transform:none}}
 @media (max-width:900px){
- .menu-btn{display:block}.dest-grid.g3{grid-template-columns:1fr 1fr}.hero-body{grid-template-columns:1fr}.hero .side{order:2;max-width:none}.hero-cta{margin-top:24px}
+ .menu-btn{display:block}.hdots{left:20px;right:auto;bottom:14px;gap:4px}.hdots button{width:24px}.dest-grid.g3{grid-template-columns:1fr 1fr}.hero-body{grid-template-columns:1fr}.hero .side{order:2;max-width:none}.hero-cta{margin-top:24px}
  .links{position:fixed;inset:0;background:var(--teal-d);flex-direction:column;justify-content:center;align-items:center;gap:26px;font-size:22px;transform:translateY(-100%);transition:transform .4s;z-index:-1}
  body.menu-open .links{transform:none}body.menu-open .site-nav{z-index:60}
  .stats .g,.steps{grid-template-columns:1fr 1fr}.cards3,.vals{grid-template-columns:1fr}.two{grid-template-columns:1fr}.partners{grid-template-columns:repeat(3,1fr)}
 }
-@media (max-width:560px){.form .f2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero .btn+.btn{margin:10px 0 0}}
+@media (max-width:560px){.hdots{right:auto;left:20px;bottom:12px;gap:4px}.hdots button{width:22px}.form .f2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero .btn+.btn{margin:10px 0 0}}
